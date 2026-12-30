@@ -1,16 +1,136 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CarePoint | Appointment Dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book an appointment with trusted doctors at CarePoint Hospital.">
+  <title>CarePoint Hospital | Book an Appointment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<aside class="sidebar"><a class="brand" href="#">✚ care<span>point</span></a><p class="side-label">WORKSPACE</p><a class="nav active" href="#dashboard">▦ Overview</a><a class="nav" href="#appointments">▤ Appointments</a><div class="side-bottom">CarePoint Hospital<br><small>Admin workspace</small></div></aside>
-<main id="dashboard"><header><div><p class="eyebrow">PATIENT MANAGEMENT</p><h1>Appointment dashboard</h1><p class="muted">Manage hospital visits and keep care moving.</p></div><button id="add-button" class="primary">＋ Add appointment</button></header>
-<section class="stats"><article><small>Total appointments</small><b id="total">0</b><em>All scheduled visits</em></article><article><small>Confirmed</small><b id="confirmed">0</b><em>Ready for consultation</em></article><article><small>Pending</small><b id="pending">0</b><em>Awaiting confirmation</em></article><article><small>Completed</small><b id="completed">0</b><em>Consultations completed</em></article></section>
-<section class="panel" id="appointments"><div class="panel-head"><div><p class="eyebrow">APPOINTMENTS</p><h2>Appointment overview</h2><p class="muted">Search and filter appointments in real time.</p></div></div>
-<div class="filters"><input id="search" type="search" placeholder="Search patient, doctor or ID..." aria-label="Search appointments"><select id="department"><option value="all">All departments</option><option>Cardiology</option><option>General Medicine</option><option>Pediatrics</option><option>Orthopedics</option><option>Dermatology</option></select><select id="status"><option value="all">All statuses</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select><select id="date"><option value="all">All dates</option><option value="today">Today</option><option value="upcoming">Upcoming</option></select></div>
-<div class="table-wrap"><table><thead><tr><th>Patient</th><th>ID</th><th>Doctor</th><th>Department</th><th>Date &amp; time</th><th>Status</th><th>Update</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden><b>No appointments found</b><p>Try another search or clear your filters.</p><button id="clear">Clear filters</button></div></div><footer><span id="count"></span><span>Updates instantly</span></footer></section>
-<section class="lower"><article class="panel"><p class="eyebrow">DEPARTMENT SNAPSHOT</p><h2>Appointments by department</h2><div id="bars"></div></article><article class="panel tip"><p class="eyebrow">QUICK NOTE</p><h2>Keep care moving.</h2><p>Use filters to find a patient. Update pending appointments after confirming with the patient.</p><button id="pending-button" class="link-button">View pending appointments →</button></article></section>
-<p class="copyright">© 2026 CarePoint Hospital · Front-end learning demo</p></main>
-<dialog id="modal"><form id="new-form"><div class="modal-head"><div><p class="eyebrow">NEW PATIENT VISIT</p><h2>Add appointment</h2></div><button type="button" id="close" class="close">×</button></div>
-<label>Patient name<input name="patient" required minlength="2" placeholder="Patient full name"></label><label>Doctor name<input name="doctor" required minlength="2" placeholder="Doctor full name"></label>
-<div class="two"><label>Department<select name="department" required><option value="">Select department</option><option>Cardiology</option><option>General Medicine</option><option>Pediatrics</option><option>Orthopedics</option><option>Dermatology</option></select></label><label>Date<input name="date" id="new-date" type="date" required></label></div>
-<div class="two"><label>Time<input name="time" type="time" required></label><label>Status<select name="status"><option>Pending</option><option>Confirmed</option></select></label></div><p id="error" class="error" role="alert"></p><button class="primary full" type="submit">Save appointment →</button></form></dialog>
-<script src="script.js"></script></body></html>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="CarePoint home"><span class="brand-mark">+</span>care<span>point</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Our services</a></li>
+        <li><a href="#doctors">Find a doctor</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a class="nav-cta" href="#booking">Book appointment <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR HEALTH, OUR PRIORITY</p>
+          <h1>Care that puts <em>you</em> first.</h1>
+          <p class="hero-text">Expert doctors, thoughtful care, and a healthier tomorrow. Get the right care at the right time with CarePoint Hospital.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#booking">Book an appointment <span>→</span></a>
+            <a class="text-link" href="#services">Explore services <span>↗</span></a>
+          </div>
+          <div class="trust-row">
+            <div class="avatar-stack" aria-hidden="true"><span>DR</span><span>SK</span><span>AM</span></div>
+            <p><strong>Experienced specialists</strong><br><small>Here for every step of your care</small></p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image" role="img" aria-label="Doctor in a bright, modern hospital"></div>
+          <div class="floating-card">
+            <span class="float-icon">✚</span>
+            <div><strong>Care, around the clock</strong><small>We're here when you need us.</small></div>
+          </div>
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-info container" aria-label="Hospital highlights">
+      <div><span class="info-icon">✚</span><p><strong>24/7 Emergency</strong><small>Always ready to help</small></p></div>
+      <div><span class="info-icon">♡</span><p><strong>Expert specialists</strong><small>Care you can trust</small></p></div>
+      <div><span class="info-icon">⌖</span><p><strong>Easy appointments</strong><small>Book in a few clicks</small></p></div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">HOW WE CAN HELP</p><h2>Care for every <em>you.</em></h2></div>
+          <p>From everyday health needs to specialized treatment, our team is ready to support you.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-icon">♡</span><h3>Cardiology</h3><p>Heart-focused care, prevention, and treatment from experienced specialists.</p><a href="#booking">Book a visit <span>→</span></a></article>
+          <article class="service-card"><span class="service-icon">✚</span><h3>General medicine</h3><p>Personalized care for routine check-ups, illness, and ongoing wellness.</p><a href="#booking">Book a visit <span>→</span></a></article>
+          <article class="service-card"><span class="service-icon">☼</span><h3>Pediatrics</h3><p>Gentle, thoughtful healthcare for babies, children, and growing families.</p><a href="#booking">Book a visit <span>→</span></a></article>
+          <article class="service-card"><span class="service-icon">◈</span><h3>Orthopedics</h3><p>Helping you move comfortably with expert bone, joint, and muscle care.</p><a href="#booking">Book a visit <span>→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">LET'S GET YOU BETTER</p>
+          <h2>Your next step to feeling <em>better.</em></h2>
+          <p>Choose a department and preferred date. Our appointment team will get in touch to confirm your visit.</p>
+          <div class="contact-note"><span>☎</span><div><strong>Need help booking?</strong><small>Call our care team: +91 98765 43210</small></div></div>
+        </div>
+        <form class="booking-form" id="appointment-form" novalidate>
+          <div class="form-heading"><div><p class="eyebrow">QUICK & EASY</p><h3>Book an appointment</h3></div><span class="form-symbol">✚</span></div>
+          <div class="form-row">
+            <label>Full name<input type="text" name="name" autocomplete="name" placeholder="e.g. Aditi Sharma" required minlength="2"></label>
+            <label>Phone number<input type="tel" name="phone" autocomplete="tel" placeholder="10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" required></label>
+          </div>
+          <div class="form-row">
+            <label>Department
+              <select name="department" required>
+                <option value="">Select department</option><option>Cardiology</option><option>General medicine</option><option>Pediatrics</option><option>Orthopedics</option><option>Dermatology</option>
+              </select>
+            </label>
+            <label>Preferred date<input type="date" name="date" id="appointment-date" required></label>
+          </div>
+          <label>Short note <span class="optional">(optional)</span><textarea name="note" rows="3" placeholder="Tell us briefly how we can help"></textarea></label>
+          <button class="button button-primary submit-button" type="submit">Request appointment <span>→</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p class="form-disclaimer">Submitting this form sends an appointment request, not an emergency alert.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section weather-section" id="weather">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">LIVE PUBLIC API</p><h2>Weather before your <em>visit.</em></h2></div>
+          <p>Check the local five-day forecast before travelling to the hospital.</p>
+        </div>
+        <form class="weather-search" id="weather-form">
+          <label for="weather-city">Enter a city</label>
+          <input id="weather-city" name="city" type="text" value="Bhadohi" maxlength="60" placeholder="e.g. Bhadohi" required>
+          <button class="button button-primary" type="submit">Get forecast <span>→</span></button>
+        </form>
+        <p class="weather-message" id="weather-message" role="status" aria-live="polite">Loading weather forecast…</p>
+        <div class="weather-grid" id="weather-grid" aria-live="polite"></div>
+        <button class="weather-retry" id="weather-retry" type="button" hidden>Try again</button>
+        <p class="weather-note">Weather data by Open-Meteo. Forecasts are general information and are not medical advice.</p>
+      </div>
+    </section>
+
+    <section class="section doctors-section" id="doctors">
+      <div class="container doctor-banner">
+        <div><p class="eyebrow">A TEAM YOU CAN TRUST</p><h2>Good health starts with a <em>good team.</em></h2><p>Our medical professionals bring experience, empathy, and dedication to every appointment.</p></div>
+        <a class="button button-light" href="#booking">Meet your care team <span>→</span></a>
+      </div>
+    </section>
+    <section class="about-strip" id="about"><div class="container about-inner"><p><strong>CarePoint Hospital</strong> — Compassionate care. Better health. Brighter tomorrows.</p><a href="#main">Back to top ↑</a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">+</span>care<span>point</span></a><p>© <span id="year"></span> CarePoint Hospital. Demo project for learning purposes.</p><a href="#booking">Book a visit ↗</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

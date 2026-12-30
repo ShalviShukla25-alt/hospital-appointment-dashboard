@@ -1,44 +1,56 @@
-# Hospital Appointment Dashboard
+# CarePoint — Hospital Appointment Booking (Day 9 + Day 10 Task 1)
 
-Interactive hospital appointment dashboard made with semantic HTML, CSS Grid/Flexbox and Vanilla JavaScript. No JavaScript libraries or frameworks are used.
+A responsive hospital appointment booking landing page upgraded with asynchronous public API integration. Built using semantic HTML, CSS and Vanilla JavaScript.
 
-## Features
-- Real-time search by patient, doctor, department or appointment ID.
-- Live department, status and date filters.
-- Dynamic totals for total, confirmed, pending and completed appointments.
-- Update appointment status directly in the table.
-- Add appointment modal with required-field and past-date checks.
-- Department snapshot bars update from the appointment data.
-- Empty state and clear-filters action.
-- Responsive desktop, tablet and mobile layout.
+## Day 9 features retained
+- Responsive hospital landing page and service sections.
+- Appointment request form with required-field checks and 10-digit phone validation.
+- Prevents selecting a past appointment date.
+- Mobile navigation menu.
+- Accessible labels, status messages and keyboard focus styles.
 
-## Run
-Open `index.html` in a browser. Alternatively run `python -m http.server 5500` in this folder and visit `http://localhost:5500`. No package installation or build step is needed.
+## Day 10 Task 1 features added
+- Uses `fetch()` and `async/await` to consume the Open-Meteo public API.
+- Searches a city through the Open-Meteo geocoding endpoint.
+- Displays a five-day weather forecast in responsive cards.
+- Shows loading, invalid-city, network/API error and retry states.
+- No API key or external JavaScript library is required.
 
-## Test checklist
-- [ ] Search using patient, doctor, department and appointment ID.
-- [ ] Test each department and status filter.
-- [ ] Test Today and Upcoming date filters.
-- [ ] Change an appointment status and verify the counts and bars update.
-- [ ] Add a valid appointment and check it appears.
-- [ ] Try missing fields and a past date in the add form.
-- [ ] Search for a non-existing patient and use Clear filters.
-- [ ] Test narrow mobile and desktop widths.
+## Project files
+- `index.html` — page structure and weather section.
+- `styles.css` — responsive styling.
+- `script.js` — appointment form, navigation and asynchronous API logic.
 
-## Design notes
-Deep navy and teal healthcare palette. CSS Grid is used for the stat cards and lower panels; Flexbox is used for the header and filter bar. Rendering and filtering use plain JavaScript array methods and DOM events.
+## Run locally
+Open `index.html` with VS Code Live Server or another local static server. An internet connection is required for the weather API.
+
+## Production deployment
+This is a static website and can be deployed to GitHub Pages, Netlify or Vercel. For GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
+
+## API endpoints
+- Geocoding: `https://geocoding-api.open-meteo.com/v1/search`
+- Forecast: `https://api.open-meteo.com/v1/forecast`
+- Provider: Open-Meteo (no API key required for this demo).
+
+## Manual test checklist
+- [ ] Open the page and confirm the default Bhadohi forecast loads.
+- [ ] Search another city and confirm the forecast cards update.
+- [ ] Search a misspelled city and check the error and retry state.
+- [ ] Turn off the internet and check the network error message.
+- [ ] Submit the appointment form empty and with an invalid phone number.
+- [ ] Confirm past appointment dates cannot be selected.
+- [ ] Test navigation and layout on mobile and desktop.
 
 ## Time tracking
-Fill in your actual measured time before submission.
+Record your actual measured timings before submission.
 
 | Activity | Actual time |
 |---|---:|
-| HTML structure and sample data | ___ minutes |
-| CSS and responsive styling | ___ minutes |
-| Search, filters and statistics | ___ minutes |
-| Add form and status updates | ___ minutes |
-| Testing and README | ___ minutes |
+| API research and integration | ___ minutes |
+| Weather UI and responsive styling | ___ minutes |
+| Error handling and testing | ___ minutes |
+| Final checks and deployment | ___ minutes |
 | **Total** | **___ minutes** |
 
-## Scope
-This is a front-end demo. Sample data exists only in browser memory and resets on reload. It does not store real patient information or connect to a hospital system. A production system needs secure authentication, a backend, server-side validation, privacy safeguards and audit logging.
+## Privacy and demo note
+The appointment form is a front-end learning demo. It does not send requests to a real hospital or store them in a secure backend. Do not enter real patient or medical information. Weather information is general and is not medical advice.
